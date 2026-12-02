@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>노트의 HTML은 텍스트</title></head>
+<body>
+  <section class="slide" id="html-notes" data-notes="<b>굵게</b> &amp; <img src=x onerror=alert(1)>">
+    <h2>노트에 HTML이 들어간 경우</h2>
+    <aside class="notes"><p>첫 <b>문단</b></p><p>둘째 &lt;i&gt;문단&lt;/i&gt;</p></aside>
+  </section>
+  <section class="slide" id="blank-notes" data-notes="   ">
+    <h2>빈 노트는 건너뛴다</h2>
+    <aside class="notes">
+    </aside>
+    <aside class="notes">  남는 노트  </aside>
+    <div><aside class="notes">후손 노트도 문서 순서대로</aside></div>
+  </section>
+  <section class="slide" id="no-notes">
+    <h2>노트 없음</h2>
+    <aside>class가 notes가 아닌 aside</aside>
+    <div class="notes">aside가 아닌 .notes</div>
+  </section>
+</body>
+</html>

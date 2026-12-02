@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>data-step 번호 규칙</title></head>
+<body>
+  <section class="slide" id="auto">
+    <h2>값 없음만</h2>
+    <p data-step id="a1">1</p>
+    <p data-step id="a2">2</p>
+    <p data-step id="a3">3</p>
+  </section>
+  <section class="slide" id="mixed">
+    <h2>값 있음과 값 없음 혼합</h2>
+    <p data-step="3" id="m1">키 3</p>
+    <p data-step id="m2">앞선 키 3 + 1 = 4</p>
+    <p data-step="1" id="m3">키 1</p>
+    <p data-step id="m4">앞선 키 1 + 1 = 2</p>
+  </section>
+  <section class="slide" id="same">
+    <h2>같은 번호와 빈 번호</h2>
+    <p data-step="2" id="n1">키 2</p>
+    <p data-step="2" id="n2">키 2(동시에 나타남)</p>
+    <p data-step="5" id="n3">키 5</p>
+    <p data-step id="n4">키 6</p>
+  </section>
+  <section class="slide" id="self" data-step="7">
+    <h2>슬라이드 자신의 data-step은 무시</h2>
+    <p data-step id="o1">앞선 단계 요소가 없으므로 키 1</p>
+    <div><span data-step id="o2">깊은 후손도 문서 순서대로 키 2</span></div>
+  </section>
+  <section class="slide" id="none">
+    <h2>단계 없음</h2>
+  </section>
+  <section class="slide" id="upper">
+    <h2>상한 다음의 자동 번호</h2>
+    <p data-step="9999" id="q1">키 9999</p>
+    <p data-step id="q2">키 10000</p>
+  </section>
+</body>
+</html>

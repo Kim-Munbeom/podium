@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title></title>
+    <link rel="stylesheet" href="popup.css" />
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1 data-string="heading"></h1>
+      <button type="button" class="primary" id="present" data-mode="present" data-string="present"></button>
+      <button type="button" id="print" data-mode="print" data-string="print"></button>
+      <p class="hint" id="print-hint" data-string="printHint"></p>
+      <button type="button" id="viewer" data-mode="viewer" data-string="viewer"></button>
+
+      <section id="notice" hidden>
+        <p id="notice-message" role="alert"></p>
+        <button type="button" id="open-settings" data-string="openSettings" hidden></button>
+        <p class="hint" id="settings-note" data-string="settingsNote" hidden></p>
+      </section>
+
+      <section id="warnings" role="status" hidden>
+        <h2 data-string="warningsHeading"></h2>
+        <ul id="warning-list"></ul>
+      </section>
+    </main>
+  </body>
+</html>

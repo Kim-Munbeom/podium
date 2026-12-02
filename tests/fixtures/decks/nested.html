@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>중첩 슬라이드</title></head>
+<body>
+  <section class="slide" id="outer">
+    <h1>바깥</h1>
+    <section class="slide" id="inner" data-title="안쪽" data-skip data-transition="zoom">
+      <h2>안쪽 제목</h2>
+      <p data-step id="inner-step">안쪽 단계</p>
+      <aside class="notes">안쪽 노트</aside>
+      <div>
+        <section class="slide" id="deeper">더 깊은 슬라이드</section>
+      </div>
+    </section>
+    <aside class="notes">바깥 노트</aside>
+  </section>
+  <section class="slide" id="next">
+    <h1>다음</h1>
+  </section>
+</body>
+</html>

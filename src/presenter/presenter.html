@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title></title>
+    <link rel="stylesheet" href="presenter.css" />
+    <script type="module" src="presenter.js"></script>
+  </head>
+  <body>
+    <main id="connecting" class="panel">
+      <p role="status" data-string="connecting"></p>
+    </main>
+
+    <main id="problem" class="panel" hidden>
+      <h1 data-string="problemHeading"></h1>
+      <p id="problem-message" role="alert"></p>
+    </main>
+
+    <main id="console" hidden>
+      <header id="status">
+        <output id="position"></output>
+        <h1 id="current-title"></h1>
+        <span id="step-progress"></span>
+        <time id="elapsed"></time>
+      </header>
+      <p id="ended" role="status" data-string="ended" hidden></p>
+      <section id="notes-section" aria-labelledby="notes-heading">
+        <h2 id="notes-heading" data-string="notesHeading"></h2>
+        <div id="notes"></div>
+        <p id="notes-empty" data-string="notesEmpty" hidden></p>
+      </section>
+      <footer id="controls">
+        <section id="next-section" aria-labelledby="next-heading">
+          <h2 id="next-heading" data-string="nextHeading"></h2>
+          <p id="next-title"></p>
+        </section>
+        <div id="buttons">
+          <button type="button" id="previous" tabindex="-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <button type="button" id="next" tabindex="-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+        <p id="keys-hint" data-string="keysHint"></p>
+      </footer>
+    </main>
+  </body>
+</html>

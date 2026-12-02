@@ -1,0 +1,7 @@
+{
+  "manifest_version": 3,
+  "name": "Podium platform spike (pdfjs)",
+  "version": "0.0.1",
+  "description": "Spike fixture. Not product code. CSP is patched per variant by run.mjs.",
+  "permissions": []
+}

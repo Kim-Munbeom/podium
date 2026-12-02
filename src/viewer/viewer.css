@@ -1,0 +1,117 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  background: #111;
+  color: #eee;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.panel {
+  box-sizing: border-box;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px;
+  text-align: center;
+}
+
+.panel h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.panel p {
+  margin: 0;
+  max-width: 560px;
+  line-height: 1.6;
+}
+
+.panel-icon {
+  width: 56px;
+  height: 56px;
+  color: #8ab4f8;
+}
+
+.hint {
+  color: #aaa;
+  font-size: 14px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid #555;
+  background: #222;
+  color: inherit;
+  padding: 6px 14px;
+}
+
+button.primary {
+  margin: 8px 0;
+  padding: 10px 22px;
+  border-color: #8ab4f8;
+  background: #8ab4f8;
+  color: #111;
+  font-weight: 600;
+}
+
+body[data-dragging] .panel {
+  outline: 3px dashed #8ab4f8;
+  outline-offset: -16px;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  background: #000;
+}
+
+#page-container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#page-container canvas {
+  display: block;
+  background: #fff;
+}
+
+#toolbar {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px 4px 12px;
+  border-radius: 8px;
+  background: rgb(0 0 0 / 60%);
+  font-size: 14px;
+  opacity: 0.35;
+  transition: opacity 150ms;
+}
+
+#toolbar:hover,
+#toolbar:focus-within {
+  opacity: 1;
+}
+
+#page-indicator {
+  font-variant-numeric: tabular-nums;
+}

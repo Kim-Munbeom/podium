@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>iframe, video, canvas가 있는 덱</title></head>
+<body>
+  <section class="slide" id="media-iframe">
+    <h2>iframe</h2>
+    <iframe title="내장 문서" width="640" height="360" srcdoc='<!doctype html><body><section class="slide" id="framed"><h1>프레임 안 슬라이드</h1></section></body>'></iframe>
+  </section>
+  <section class="slide" id="media-video">
+    <h2>video</h2>
+    <video controls width="640" height="360"></video>
+    <p data-step id="video-step">영상 설명</p>
+  </section>
+  <section class="slide" id="media-canvas">
+    <h2>canvas</h2>
+    <canvas width="320" height="180"></canvas>
+  </section>
+</body>
+</html>

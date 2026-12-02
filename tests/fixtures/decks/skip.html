@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>data-skip 값</title></head>
+<body>
+  <section class="slide" id="k-bare" data-skip>값 없음: 제외</section>
+  <section class="slide" id="k-false" data-skip="false">false: 포함</section>
+  <section class="slide" id="k-upper" data-skip="FALSE">FALSE: 포함</section>
+  <section class="slide" id="k-true" data-skip="true">true: 제외</section>
+  <section class="slide" id="k-zero" data-skip="0">0: 제외</section>
+  <section class="slide" id="k-no" data-skip="no">no: 제외</section>
+  <section class="slide" id="k-plain">속성 없음: 포함</section>
+  <section class="slide" id="k-empty" data-skip="">빈 값: 제외</section>
+  <section class="slide" id="k-spaced" data-skip=" false ">공백이 붙은 false: 제외</section>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podium 소개</title>
+<style>
+  html, body { margin: 0; background: #f3f4f6; }
+  section.slide {
+    box-sizing: border-box;
+    width: 1920px;          /* data-aspect에 맞춘 너비: 16:9=1920, 4:3=1440, 16:10=1728, 1:1=1080 */
+    height: 1080px;
+    overflow: hidden;
+    position: relative;
+    margin: 0 auto 24px;    /* 일반 열람 때의 간격. 발표와 인쇄에서는 Podium이 0으로 둔다 */
+    padding: 80px;
+    background: #fff;
+    font: 40px/1.5 system-ui, sans-serif;
+  }
+  section.slide aside.notes { display: none; }
+</style>
+<style>
+  /* 데모 덱 고유 스타일. 위의 권장 스니펫 뒤에 덧붙인다. 1080px 높이 캔버스 기준이다. */
+  body { padding-top: 24px; color: #111827; }
+  section.slide { padding: 96px 120px; }
+  section.slide h1 { margin: 0; font-size: 140px; line-height: 1.1; letter-spacing: -2px; }
+  section.slide h2 { margin: 0 0 48px; font-size: 76px; line-height: 1.2; letter-spacing: -1px; }
+  section.slide p { margin: 0 0 24px; }
+  section.slide .eyebrow { margin: 0 0 24px; font-size: 32px; font-weight: 600; letter-spacing: 4px; color: #4f46e5; }
+  section.slide .lead { font-size: 48px; color: #374151; }
+  section.slide .muted { color: #6b7280; }
+  section.slide .footer { position: absolute; left: 120px; right: 120px; bottom: 64px; font-size: 28px; color: #9ca3af; }
+  section.slide code, section.slide pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  section.slide code { padding: 2px 12px; border-radius: 8px; background: #eef2ff; color: #3730a3; font-size: 0.9em; }
+
+  section.slide.cover { background: #111827; color: #f9fafb; }
+  section.slide.cover .eyebrow { color: #a5b4fc; }
+  section.slide.cover h1 { margin-top: 240px; }
+  section.slide.cover .lead { margin-top: 32px; color: #c7d2fe; }
+  section.slide.cover .footer { color: #6b7280; }
+
+  section.slide ul.points { margin: 0; padding: 0; list-style: none; }
+  section.slide ul.points li { position: relative; margin: 0 0 32px; padding-left: 64px; font-size: 48px; }
+  section.slide ul.points li::before { content: ""; position: absolute; left: 0; top: 26px; width: 24px; height: 24px; border-radius: 6px; background: #4f46e5; }
+
+  section.slide .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 24px; }
+  section.slide .card { box-sizing: border-box; height: 560px; padding: 56px 48px; border-radius: 32px; background: #f5f3ff; }
+  section.slide .card .icon { display: block; margin-bottom: 32px; font-size: 96px; line-height: 1; }
+  section.slide .card h3 { margin: 0 0 24px; font-size: 56px; }
+  section.slide .card p { font-size: 36px; color: #4b5563; }
+
+  section.slide pre.code { margin: 0; padding: 48px 56px; border-radius: 24px; background: #0f172a; color: #e2e8f0; font-size: 34px; line-height: 1.6; white-space: pre; }
+  section.slide pre.code .tag { color: #93c5fd; }
+  section.slide pre.code .attr { color: #fcd34d; }
+  section.slide pre.code .note { color: #94a3b8; }
+
+  section.slide table { width: 100%; border-collapse: collapse; font-size: 34px; }
+  section.slide th, section.slide td { padding: 18px 24px; border-bottom: 2px solid #e5e7eb; text-align: left; vertical-align: top; }
+  section.slide th { font-size: 28px; letter-spacing: 2px; color: #6b7280; }
+  section.slide td:first-child { white-space: nowrap; }
+
+  section.slide .keys { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 64px; }
+  section.slide .key-row { display: flex; align-items: center; gap: 32px; font-size: 44px; }
+  section.slide kbd { display: inline-block; min-width: 72px; padding: 8px 20px; border: 3px solid #d1d5db; border-bottom-width: 8px; border-radius: 16px; background: #fff; font: 600 36px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-align: center; }
+
+  section.slide ol.flow { margin: 0; padding: 0; list-style: none; counter-reset: flow; }
+  section.slide ol.flow li { counter-increment: flow; display: flex; align-items: center; gap: 40px; margin: 0 0 40px; font-size: 48px; }
+  section.slide ol.flow li::before { content: counter(flow); flex: none; width: 96px; height: 96px; border-radius: 50%; background: #4f46e5; color: #fff; font-size: 48px; font-weight: 700; line-height: 96px; text-align: center; }
+  section.slide .callout { margin-top: 48px; padding: 32px 48px; border-left: 12px solid #4f46e5; border-radius: 16px; background: #eef2ff; font-size: 36px; }
+
+  section.slide.draft { background: repeating-linear-gradient(45deg, #fff, #fff 40px, #fef9c3 40px, #fef9c3 80px); }
+
+  section.slide.closing { background: #4f46e5; color: #fff; }
+  section.slide.closing .eyebrow { color: #c7d2fe; }
+  section.slide.closing h1 { margin-top: 260px; }
+  section.slide.closing .lead { margin-top: 32px; color: #e0e7ff; }
+</style>
+</head>
+<body data-aspect="16:9" data-transition="fade">
+
+  <section class="slide cover" data-title="표지">
+    <p class="eyebrow">CHROME 확장 프로그램</p>
+    <h1>Podium</h1>
+    <p class="lead">HTML로 만든 슬라이드를 그대로 발표하고,<br>PDF로 내보내고, PDF를 슬라이드처럼 봅니다.</p>
+    <p class="footer">→ 키나 Space로 넘기세요 · P 발표자 창 · F 전체화면 · Esc 종료</p>
+    <aside class="notes">
+      인사하고 Podium을 한 문장으로 소개한다.
+      "Claude Code가 만든 HTML 슬라이드를 브라우저에서 바로 발표하는 도구"라는 점을 먼저 말한다.
+    </aside>
+  </section>
+
+  <section class="slide" data-title="왜 Podium인가" data-transition="slide">
+    <p class="eyebrow">문제</p>
+    <h2>HTML 슬라이드는 만들기 쉽지만 발표하기는 어색합니다</h2>
+    <ul class="points">
+      <li data-step>Claude Code에게 부탁하면 HTML 덱이 금방 나옵니다</li>
+      <li data-step>그런데 스크롤로 넘기면 화면 비율과 글자 크기가 흔들립니다</li>
+      <li data-step>덱마다 키 처리 스크립트를 따로 넣어야 합니다</li>
+      <li data-step>Podium은 약속된 HTML만 있으면 이 모든 것을 대신합니다</li>
+    </ul>
+    <aside class="notes">네 항목이 한 줄씩 나타난다(data-step). 마지막 항목에서 잠시 멈춘다.</aside>
+  </section>
+
+  <section class="slide" data-title="세 가지 기능" data-notes="카드는 하나씩 나타난다. PDF 보기는 HTML 덱이 아니어도 된다는 점을 강조한다.">
+    <p class="eyebrow">기능</p>
+    <h2>하나의 목적, 세 가지 기능</h2>
+    <div class="cards">
+      <div class="card" data-step>
+        <span class="icon" aria-hidden="true">▶</span>
+        <h3>발표</h3>
+        <p>슬라이드를 화면에 맞춰 키우고 키보드로 넘깁니다. 발표자 창에서 노트를 봅니다.</p>
+      </div>
+      <div class="card" data-step>
+        <span class="icon" aria-hidden="true">⎙</span>
+        <h3>PDF 내보내기</h3>
+        <p>슬라이드 하나가 PDF 한 쪽이 됩니다. 단계 요소는 모두 펼쳐서 인쇄합니다.</p>
+      </div>
+      <div class="card" data-step>
+        <span class="icon" aria-hidden="true">▤</span>
+        <h3>PDF 보기</h3>
+        <p>어떤 PDF든 한 쪽씩 화면 가득 발표 슬라이드처럼 보여 줍니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-transition="slide">
+    <p class="eyebrow">규약</p>
+    <h2>규약은 이것으로 충분합니다</h2>
+    <pre class="code"><span class="tag">&lt;body</span> <span class="attr">data-aspect</span>="16:9" <span class="attr">data-transition</span>="fade"<span class="tag">&gt;</span>
+  <span class="tag">&lt;section</span> <span class="attr">class</span>="slide"<span class="tag">&gt;</span>
+    <span class="tag">&lt;h1&gt;</span>제목<span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;p</span> <span class="attr">data-step</span><span class="tag">&gt;</span>하나씩 나타나는 문단<span class="tag">&lt;/p&gt;</span>
+    <span class="tag">&lt;aside</span> <span class="attr">class</span>="notes"<span class="tag">&gt;</span><span class="note">발표자 노트</span><span class="tag">&lt;/aside&gt;</span>
+  <span class="tag">&lt;/section&gt;</span>
+<span class="tag">&lt;/body&gt;</span></pre>
+    <p class="footer">이 슬라이드에는 data-title이 없습니다. 첫 h2가 제목이 됩니다.</p>
+    <aside class="notes">
+      필수 요건은 section.slide 하나뿐이다.
+      나머지 속성은 모두 선택이고, 없으면 기본값을 쓴다.
+    </aside>
+  </section>
+
+  <section class="slide" data-title="속성 한눈에 보기" data-transition="none">
+    <p class="eyebrow">규약 v1</p>
+    <h2>속성 한눈에 보기</h2>
+    <table>
+      <thead>
+        <tr><th>위치</th><th>속성</th><th>뜻</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>&lt;body&gt;</td><td><code>data-aspect</code></td><td>화면 비율 <code>W:H</code>. 기본 16:9, 높이 1080px 기준</td></tr>
+        <tr><td>&lt;body&gt;, 슬라이드</td><td><code>data-transition</code></td><td><code>none</code>, <code>fade</code>, <code>slide</code></td></tr>
+        <tr><td>슬라이드</td><td><code>data-title</code></td><td>발표자 창에 보일 제목. 없으면 첫 h1~h3</td></tr>
+        <tr><td>슬라이드</td><td><code>data-notes</code>, <code>aside.notes</code></td><td>발표자 노트(평문)</td></tr>
+        <tr><td>슬라이드</td><td><code>data-skip</code></td><td>발표와 PDF에서 빼기</td></tr>
+        <tr><td>슬라이드 안</td><td><code>data-step</code></td><td>하나씩 나타내기. 번호로 순서를 정할 수 있음</td></tr>
+      </tbody>
+    </table>
+    <aside class="notes">이 슬라이드는 전환 없이(data-transition="none") 바로 나타난다.</aside>
+  </section>
+
+  <section class="slide" data-title="키 조작">
+    <p class="eyebrow">발표 중</p>
+    <h2>키보드만으로 발표합니다</h2>
+    <div class="keys">
+      <div class="key-row" data-step="1"><kbd>→</kbd><kbd>Space</kbd><span>다음 단계, 다음 슬라이드</span></div>
+      <div class="key-row" data-step="1"><kbd>←</kbd><kbd>⇧ Space</kbd><span>이전</span></div>
+      <div class="key-row" data-step="2"><kbd>Home</kbd><kbd>End</kbd><span>처음과 끝</span></div>
+      <div class="key-row" data-step="2"><kbd>F</kbd><span>전체화면</span></div>
+      <div class="key-row" data-step="3"><kbd>P</kbd><span>발표자 창(노트, 다음 제목, 경과 시간)</span></div>
+      <div class="key-row" data-step="3"><kbd>Esc</kbd><span>발표 종료, 페이지는 원래대로</span></div>
+    </div>
+    <aside class="notes">두 줄씩 함께 나타난다. 같은 data-step 번호는 동시에 보인다는 예시다.</aside>
+    <aside class="notes">P 키로 지금 이 노트를 보고 있다는 점을 언급한다.</aside>
+  </section>
+
+  <section class="slide draft" data-title="초안: 다음 버전 메모" data-skip>
+    <p class="eyebrow">data-skip</p>
+    <h2>이 슬라이드는 발표와 PDF에서 빠집니다</h2>
+    <p class="lead">작성 중인 내용이나 예비 자료는 지우지 말고 data-skip을 붙여 두세요.</p>
+    <p class="muted">일반 열람에서는 보이지만 발표 순번에는 들어가지 않습니다.</p>
+  </section>
+
+  <section class="slide" data-title="PDF로 내보내기" data-transition="slide">
+    <p class="eyebrow">내보내기</p>
+    <h2>같은 덱을 그대로 PDF로</h2>
+    <ol class="flow">
+      <li data-step>Podium 팝업에서 "PDF로 내보내기"를 누릅니다</li>
+      <li data-step>인쇄 창의 대상에서 "PDF로 저장"을 고릅니다</li>
+      <li data-step>배율은 기본값(100%)으로 두고 저장합니다</li>
+    </ol>
+    <p class="callout" data-step>슬라이드 하나가 한 쪽이 되고, 단계 요소는 모두 보이며, 노트는 인쇄되지 않습니다.</p>
+    <aside class="notes">여백과 머리글·바닥글은 Podium이 자동으로 끈다고 설명한다.</aside>
+  </section>
+
+  <section class="slide" data-title="데이터는 기기를 떠나지 않습니다" data-notes="권한은 activeTab과 scripting 두 개뿐이다. 호스트 권한이 없다.">
+    <p class="eyebrow">개인정보</p>
+    <h2>데이터는 기기를 떠나지 않습니다</h2>
+    <ul class="points">
+      <li data-step>아이콘이나 단축키를 누른 그 탭에서만 동작합니다</li>
+      <li data-step>원격 코드와 외부 전송이 없습니다</li>
+      <li data-step>선택한 PDF는 브라우저 안에서만 읽습니다</li>
+    </ul>
+    <p class="footer">로컬 HTML 파일은 확장 프로그램 설정에서 "파일 URL에 대한 액세스 허용"을 켜야 합니다.</p>
+  </section>
+
+  <section class="slide closing" data-title="마무리" data-transition="slide">
+    <p class="eyebrow">PODIUM</p>
+    <h1>감사합니다</h1>
+    <p class="lead">section.slide 하나로 시작하세요.</p>
+    <aside class="notes">
+      질문을 받는다.
+      데모 덱 파일은 examples/demo-deck.html에 있다.
+    </aside>
+  </section>
+
+</body>
+</html>

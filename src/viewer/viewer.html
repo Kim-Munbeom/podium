@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title></title>
+    <link rel="stylesheet" href="viewer.css" />
+    <script type="module" src="viewer.js"></script>
+  </head>
+  <body>
+    <input id="file-input" type="file" accept="application/pdf,.pdf" hidden />
+
+    <main id="picker" class="panel">
+      <svg class="panel-icon" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="6" y="9" width="36" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="3" />
+        <path d="M24 33v8M16 41h16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+      </svg>
+      <h1 data-string="heading"></h1>
+      <p data-string="intro"></p>
+      <button type="button" class="primary" data-action="choose-file" id="choose-file" data-string="chooseFile"></button>
+      <p class="hint" data-string="dropHint"></p>
+      <p class="hint" data-string="keysHint"></p>
+    </main>
+
+    <main id="loading" class="panel" hidden>
+      <p role="status" data-string="loading"></p>
+    </main>
+
+    <main id="error" class="panel" hidden>
+      <h1 data-string="errorHeading"></h1>
+      <p id="error-message" role="alert"></p>
+      <button type="button" class="primary" data-action="choose-file" id="error-choose" data-string="chooseAnother"></button>
+    </main>
+
+    <main id="stage" hidden>
+      <div id="page-container"></div>
+      <div id="toolbar">
+        <output id="page-indicator"></output>
+        <button type="button" data-action="choose-file" id="viewer-choose" data-string="chooseAnother"></button>
+      </div>
+    </main>
+  </body>
+</html>

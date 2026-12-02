@@ -1,0 +1,40 @@
+# 스토어 제출 전 승인 기록 (`release-signoff`)
+
+`docs/store/open-items.md`의 항목 가운데 사용자가 정한 것과 아직 남은 것을 적는다. 승인은 사용자가 대화에서 직접 한 것만 기록한다. 남은 값은 사용자가 직접 정하며 다른 사람의 이름이나 주소를 지어 넣지 않는다.
+
+## 사용자가 정한 것 (2026-12-02, 대화에서 직접 선택)
+
+| 항목 | 결정 | 이후에 할 일 |
+|---|---|---|
+| 데이터 사용 공개의 체크 방법 | "수집하는 데이터 없음"으로 체크(선택지 A) | 처리방침에는 로컬 처리 사실이 이미 명시되어 있다. 심사에서 거절되면 선택지 B(웹 페이지 내용을 사용함)로 바꿔 다시 제출한다. |
+| 처리방침 공개 위치 | GitHub 저장소와 GitHub Pages | 저장소 `https://github.com/Kim-Munbeom/podium`을 만들었고, 처리방침 주소는 `https://kim-munbeom.github.io/podium/store/privacy-policy.html`이다(Pages 게시 확인은 아래 "게시 확인"). |
+| Podium 라이선스 | MIT | `README.md`와 `LICENSE`에 반영했다(저작권자 김문범, 2026). |
+| Liberation 글꼴 | 수정 없이 ZIP에 넣어 배포하는 것을 받아들임 | 바꿀 것 없음. 라이선스 원문은 `THIRD_PARTY_NOTICES.md`에 있다. Pretendard로 바꾸는 안은 한글 표시에 영향이 없고 뷰어 재확인이 필요해 채택하지 않았다. |
+| 게시 언어 | 한국어만 | 영어 초안(`docs/store/listing.md`)은 문서로만 남긴다. |
+
+## 값이 정해진 것 (2026-12-02, 사용자가 대화에서 알려 줌)
+
+| 항목 | 값 | 반영한 곳 |
+|---|---|---|
+| 제공자 이름 | 김문범 | `docs/store/privacy-policy.md`, `LICENSE` |
+| 시행일 | 2026-12-02(작성 당일) | `docs/store/privacy-policy.md` |
+| 문의 창구 | GitHub Issues (`https://github.com/Kim-Munbeom/podium/issues`) | `docs/store/privacy-policy.md` |
+| 연락처 이메일 | 사용자가 알려 주었으나 공개 문서에는 쓰지 않았다. 스토어 게시자 계정의 연락처 인증에만 필요하다. | 없음 |
+
+## 아직 정해야 하는 것
+
+- 카테고리: 사용자가 "크롬 확장 프로그램"이라고 답했으나 이는 카테고리 값이 아니다. 제출 화면의 목록에서 하나를 고른다.
+
+## 사용자가 직접 보고 승인해야 하는 것 (아직 승인하지 않음)
+
+- 아이콘: `store/icon.svg`, `src/icons/icon-{16,32,48,128}.png`. 실제 Chrome 툴바의 밝은 테마와 어두운 테마에서 확인한다(의도는 `store/icon-notes.md`).
+- 스크린샷 다섯 장: `store/screenshots/01-present.png`부터 `05-onboarding.png`까지.
+- 설명과 처리방침 문구의 어조: `docs/store/listing.md`, `docs/store/permissions.md`, `docs/store/privacy-policy.md`.
+
+## 사용자가 제출 직전에 하는 일 (이 목표의 범위 밖)
+
+1. 저장소를 만들어 공개하고 처리방침을 Pages로 게시한다.
+2. 위 자리표시자를 정한 값으로 바꾼다.
+3. `docs/research/webstore-requirements.md`의 요건을 다시 확인한다.
+4. `release/podium-1.0.0.zip`(`npm run package`)을 스토어 대시보드에 올리고 목록과 개인정보 탭을 채운다. 업로드 때 경고가 나오면 기록한다(후속 항목 M).
+5. 실제 Claude Code 덱, 외부 프로그램이 내보낸 PDF, 파일 URL 토글 OFF 안내를 확인한다(`docs/review/ux-signoff.md`의 미확인 항목).

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>속성이 모두 있는 덱</title></head>
+<body data-aspect="4:3" data-transition="fade">
+  <section class="slide" id="intro" data-title="  소개   슬라이드 ">
+    <h1>data-title이 있으면 쓰지 않는 제목</h1>
+    <ul>
+      <li data-step id="intro-a">첫째</li>
+      <li data-step id="intro-b">둘째</li>
+    </ul>
+    <aside class="notes">
+      발표자 노트 첫 줄
+둘째 줄
+    </aside>
+  </section>
+  <section class="slide" id="heading" data-notes="짧은 노트" data-transition="slide">
+    <p>제목 요소 앞의 문단</p>
+    <h2>  두 번째
+      제목 </h2>
+    <h1>문서 순서상 뒤에 있는 h1</h1>
+    <aside class="notes">요소 노트</aside>
+  </section>
+  <section class="slide" id="draft" data-skip>
+    <h1>초안</h1>
+  </section>
+  <section class="slide" id="h3" data-title="   " data-transition=" NONE ">
+    <h4>h4는 제목 후보가 아니다</h4>
+    <h3>세 번째</h3>
+  </section>
+  <section class="slide" id="untitled">
+    <h1>   </h1>
+    <p>비어 있는 h1만 있다</p>
+  </section>
+  <section class="dark slide" id="unknown" data-foo="bar" data-title="모르는 속성">
+    <p>클래스 토큰이 여러 개여도 slide가 있으면 슬라이드다.</p>
+  </section>
+</body>
+</html>
