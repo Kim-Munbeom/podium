@@ -25,6 +25,13 @@
 
 - 카테고리: 사용자가 "크롬 확장 프로그램"이라고 답했으나 이는 카테고리 값이 아니다. 제출 화면의 목록에서 하나를 고른다.
 
+## 게시 확인 (2026-12-02, 오케스트레이터가 직접 확인)
+
+- 저장소 `https://github.com/Kim-Munbeom/podium`은 공개(PUBLIC)이고 기본 브랜치는 `master`이다. 첫 커밋의 작성자 이메일은 GitHub noreply 주소라서 실제 이메일이 이력에 남지 않는다.
+- 커밋에서 제외한 것: `.npmrc`. 내용을 열람할 수 없어 토큰 포함 여부를 확인하지 못했기 때문이다. 필요하면 사용자가 직접 확인한 뒤 추가한다. 로컬 경로의 사용자 이름은 `docs/plan`, `docs/research`의 일부 줄에 남아 있다.
+- 처리방침 `https://kim-munbeom.github.io/podium/store/privacy-policy.html`이 HTTP 200, UTF-8로 응답한다. 한국어와 영어 섹션이 모두 있고, 내부 근거 표, "초안" 문구, 이메일, 로컬 경로는 페이지에 없다.
+- Pages는 `master` 브랜치의 `/docs`에서 게시한다(`docs/_config.yml`). 처리방침 근거는 `docs/store/privacy-policy-evidence.md`로 분리했다.
+
 ## 사용자가 직접 보고 승인해야 하는 것 (아직 승인하지 않음)
 
 - 아이콘: `store/icon.svg`, `src/icons/icon-{16,32,48,128}.png`. 실제 Chrome 툴바의 밝은 테마와 어두운 테마에서 확인한다(의도는 `store/icon-notes.md`).
