@@ -47,9 +47,9 @@ Chrome 웹 스토어 개발자 대시보드의 "개인정보" 탭에 붙여 넣�
 - `host_permissions`, `optional_host_permissions`, `optional_permissions`, `<all_urls>`, `file:///*`: 선언하지 않았다(설계 D5).
 - `webNavigation`, `declarativeNetRequest`, `downloads`, `debugger`, `contextMenus`, `sidePanel`, `notifications`, `cookies`, `history`: 선언하지 않았다.
 
-## 데이터 사용 공개 (사용자 결정 필요)
+## 데이터 사용 공개 (결정됨: 선택지 A)
 
-**이 항목은 정하지 않았다. 사용자가 `release-signoff`에서 정한다.** 대시보드에는 수집하는 데이터 유형을 고르는 체크박스 그룹과 공개 진술을 지킨다고 인증하는 체크박스 그룹이 있다(확인됨). 체크박스의 구체적인 문구는 조사 문서에 없다.
+**사용자가 2026-12-02에 "수집하는 데이터 없음"으로 체크하기로 정했다(`docs/store/release-checklist.md`). 아래는 결정의 근거로 남긴 두 선택지의 비교다.** 대시보드에는 수집하는 데이터 유형을 고르는 체크박스 그룹과 공개 진술을 지킨다고 인증하는 체크박스 그룹이 있다(확인됨). 체크박스의 구체적인 문구는 조사 문서에 없다.
 
 사실 관계(코드로 확인):
 
@@ -82,4 +82,4 @@ Chrome 웹 스토어 개발자 대시보드의 "개인정보" 탭에 붙여 넣�
 
 - `activeTab`: 초안의 "툴바 아이콘, 팝업 버튼 또는 단축키로 실행한 그 순간"을 "툴바 아이콘을 눌러 팝업을 열거나 단축키를 눌렀을 때"로 고쳤다. 매니페스트에 `default_popup`이 있어 아이콘을 누르면 팝업이 열리고, 접근은 팝업이 열릴 때 주어진다(`tests/e2e/helpers/extension.ts`의 `activate`, 실측 S3).
 - `scripting`: 스크립트를 최상위 프레임에만 넣는다는 사실을 더했다(`src/background/run-mode.ts`의 `executeScript`는 `allFrames` 없이 `tabId`만 지정한다).
-- 데이터 사용: 초안의 "수집하는 데이터 없음" 한 줄을 결정하지 않은 두 선택지로 바꿨다(이 작업의 지시).
+- 데이터 사용: 초안의 "수집하는 데이터 없음" 한 줄을 결정하지 않은 두 선택지로 바꿨다(이 작업의 지시). 이후 사용자가 선택지 A로 정했다.

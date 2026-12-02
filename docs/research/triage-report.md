@@ -13,7 +13,7 @@
 
 **toolcheck 결과** (설치 옵션 없이 실행, 종료 코드 0)
 ```
-Pota toolcheck: /Users/munbeom/SideProjects/podium
+Pota toolcheck: <repo>
 Detected stacks: none
 ```
 
@@ -401,12 +401,12 @@ dist/  release/       (gitignore)
 - 그래서 사람이 볼 자료는 앞 작업에서 미리 만든다. 데모 덱은 `convention-parser`, 스토어 자료는 `store-listing`에서 만든다.
 - 게이트가 걸린 작업은 승인 기록과 피드백 반영을 맡는다.
 
-**작업별 검증 명령과 `Tests:` 증거 문구** (`P` = `node "/Users/munbeom/.claude/plugins/cache/pota-harness/pota/2.9.0/scripts/pota.mjs"`)
+**작업별 검증 명령과 `Tests:` 증거 문구** (`P` = `node "<pluginRoot>/scripts/pota.mjs"`)
 
 | 작업 | 모듈 수용 검증 | 표면 통합 검증 | 자동 테스트 | `Tests:` 증거 문구 |
 |---|---|---|---|---|
 | spike-platform | `node spikes/platform/run.mjs` (S1~S7 결과를 JSON과 md로 기록. 프로브 실패도 결과로 기록하고 종료 코드는 0) | `node --test spikes/platform/report.test.mjs` (보고서에 S1~S7 결과 행이 모두 있는지) | 왼쪽 두 명령 | `Tests: spike report 7/7 probes recorded (pass N, fail M)` |
-| heavy-design | `P plan check --root "/Users/munbeom/SideProjects/podium"` (designRecord 바인딩) | 같은 명령으로 planReview 바인딩 (`--watch docs/plan/podium-extension.md`) | 해당 없음 (설계) | `Tests: n/a (design) — plan check exit 0; Plan review: approve` |
+| heavy-design | `P plan check --root "<repo>"` (designRecord 바인딩) | 같은 명령으로 planReview 바인딩 (`--watch docs/plan/podium-extension.md`) | 해당 없음 (설계) | `Tests: n/a (design) — plan check exit 0; Plan review: approve` |
 | scaffold | `node --test tests/unit/manifest-policy.test.ts` | `npm run build && node --test tests/e2e/load.test.ts` (Chrome for Testing에 dist 로드, SW 등록, 콘솔 오류 0) | `npm run typecheck && npm test` | `Tests: unit manifest-policy X/X pass; e2e load 1/1 pass` |
 | convention-parser | `node --test tests/unit/convention-values.test.ts` | `npm run build && node --test tests/e2e/parser.test.ts` (fixture마다 슬라이드 수, 노트, 단계, 비율, 경고 확인) | `npm test` | `Tests: unit convention-values X/X; e2e parser Y/Y fixtures pass` |
 | present-runtime | `node --test tests/unit/navigation.test.ts` | `npm run build && node --test tests/e2e/present.test.ts` | `npm test` | `Tests: unit navigation X/X; e2e present Y/Y (restore outerHTML equal)` |

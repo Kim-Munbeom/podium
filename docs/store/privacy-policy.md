@@ -32,7 +32,7 @@ Podium은 어떤 정보도 기기 밖으로 보내지 않습니다. 확장 프�
 
 **4. 저장하지 않는 정보**
 
-Podium은 정보를 저장하지 않습니다. 저장 권한(storage)을 요청하지 않으며, 쿠키와 브라우저 저장소(localStorage, IndexedDB 등)를 쓰지 않습니다. 발표 경과 시간 같은 값은 실행 중에만 메모리에 있고 창을 닫으면 사라집니다.
+Podium은 정보를 저장하지 않습니다. 저장 권한(storage)을 요청하지 않으며, 쿠키와 브라우저 저장소(localStorage, IndexedDB 등)를 쓰지 않습니다. 발표 경과 시간 같은 값은 실행 중에만 메모리에 있고, 발표를 끝내거나 탭을 닫으면 사라집니다.
 
 **5. 제3자 제공과 분석 도구**
 
@@ -81,7 +81,7 @@ Podium sends nothing off your device. The extension has no feature that communic
 
 **4. Information not stored**
 
-Podium does not store information. It does not request the storage permission and does not use cookies or browser storage such as localStorage or IndexedDB. Values such as the elapsed presentation time exist in memory only while running and are gone when the window closes.
+Podium does not store information. It does not request the storage permission and does not use cookies or browser storage such as localStorage or IndexedDB. Values such as the elapsed presentation time exist in memory only while running and are gone when you end the presentation or close the tab.
 
 **5. Third parties and analytics**
 

@@ -4,6 +4,10 @@ Index of repository knowledge. Each line under Domain Knowledge locates one note
 
 ## Domain Knowledge
 
+- [build-and-test](docs/memory/build-and-test.md): Podium의 빌드, 테스트, 패키징 실행 함정(Node 24 글롭, Puppeteer, 해시, grep). 명령을 실행하기 전에 읽는다.
+- [chrome-mv3-platform](docs/memory/chrome-mv3-platform.md): Podium이 실측한 Chrome MV3 동작(activeTab, file://, 주입, 발표자 창, 인쇄). 확장 동작을 바꾸기 전에 읽는다.
+- [pota-workflow](docs/memory/pota-workflow.md): Pota 목표, 작업, 증거를 다룰 때 이 저장소에서 겪은 명령 함정. goal 명령을 쓰기 전에 읽는다.
+
 ## Policy
 
 - Prefer precise repository exploration before implementation.

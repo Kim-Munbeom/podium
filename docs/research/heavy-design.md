@@ -651,10 +651,10 @@ A9의 개인정보 처리방침 호스팅 URL과 Podium 자체 라이선스는 �
 
 ### Critical Files for Implementation
 
-- /Users/munbeom/SideProjects/podium/docs/plan/podium-extension.md
-- /Users/munbeom/SideProjects/podium/docs/research/triage-report.md
-- /Users/munbeom/SideProjects/podium/docs/research/platform-spike.md
-- /Users/munbeom/SideProjects/podium/spikes/platform/run.mjs
-- /Users/munbeom/SideProjects/podium/spikes/platform/ext/pdfjs-viewer/viewer.mjs
+- <repo>/docs/plan/podium-extension.md
+- <repo>/docs/research/triage-report.md
+- <repo>/docs/research/platform-spike.md
+- <repo>/spikes/platform/run.mjs
+- <repo>/spikes/platform/ext/pdfjs-viewer/viewer.mjs
 
 LEARNINGS: pdfjs-dist 현대 빌드는 `getOrInsertComputed`(Chrome 145)를 폴리필 없이 써서 `minimum_chrome_version`이 145가 되고 `.wasm`을 빼면 qcms에는 JS 대체가 없으니, 다음 설계에서는 스파이크 질문에 최소 Chrome 버전과 ICC 경로를 넣는 것이 좋다.

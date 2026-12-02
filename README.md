@@ -47,7 +47,7 @@ Podium은 HTML로 만든 슬라이드를 브라우저 탭에서 바로 발표하
 - PDF로 내보내기: 기본 키가 없다. `chrome://extensions/shortcuts`에서 지정할 수 있다.
 - 단축키로 실행하지 못하면 툴바 아이콘에 `!`가 붙고, 아이콘에 마우스를 올리면 이유가 보인다.
 
-발표 중 키(PDF 뷰어도 같은 키를 쓰되 단계와 발표자 창은 없다):
+발표 중 키(PDF 뷰어도 같은 키를 쓰되 단계와 발표자 창은 없고, 뷰어에는 종료 키가 없어 `Esc`는 전체화면 해제에만 쓴다):
 
 | 동작 | 키 |
 |---|---|
@@ -64,7 +64,7 @@ Podium은 HTML로 만든 슬라이드를 브라우저 탭에서 바로 발표하
 
 - 권한은 `activeTab`과 `scripting` 두 가지다. 호스트 권한은 선언하지 않았다. 사용자가 팝업을 열거나 단축키를 누른 순간의 현재 탭 하나에만, 패키지에 든 발표용과 인쇄 준비용 스크립트를 넣는다.
 - 데이터를 수집하거나 기기 밖으로 보내지 않는다. 원격 코드가 없고 PDF.js도 패키지에 들어 있다. 저장 권한(`storage`)과 쿠키를 쓰지 않는다.
-- 스토어 제출용 자료: [`docs/store/permissions.md`](docs/store/permissions.md)(권한 사유, 데이터 공개 선택지), [`docs/store/privacy-policy.md`](docs/store/privacy-policy.md)(처리방침 초안), [`docs/store/listing.md`](docs/store/listing.md)(목록 설명), [`docs/store/open-items.md`](docs/store/open-items.md)(사용자가 정할 항목).
+- 스토어 제출용 자료: [`docs/store/permissions.md`](docs/store/permissions.md)(권한 사유, 데이터 공개 선택지), [`docs/store/privacy-policy.md`](docs/store/privacy-policy.md)(개인정보 처리방침), [`docs/store/listing.md`](docs/store/listing.md)(목록 설명), [`docs/store/open-items.md`](docs/store/open-items.md)(사용자가 정할 항목).
 
 ## 알려진 한계
 

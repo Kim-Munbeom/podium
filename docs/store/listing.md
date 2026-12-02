@@ -1,6 +1,6 @@
 # Chrome 웹 스토어 목록 자료
 
-Podium 1.0.0의 스토어 "목록" 탭에 넣을 자료다. 한국어 본문이 게시 후보이고 영어는 초안이다. 게시 언어는 `release-signoff`에서 사용자가 정한다(`docs/store/open-items.md`).
+Podium 1.0.0의 스토어 "목록" 탭에 넣을 자료다. 한국어 본문이 게시 후보이고 영어는 초안이다. 게시 언어는 한국어만으로 정했다(2026-12-02, `docs/store/release-checklist.md`).
 
 - 요건의 근거는 `docs/research/webstore-requirements.md`이며 그 문서의 "확인됨" 항목만 사실로 쓴다.
 - 이 문서의 기능 설명은 `src/`의 코드와 `tests/`의 자동 테스트, `docs/review/ux-signoff.md`의 사람 확인으로 확인한 것만 적는다. 확인하지 않은 호환성, 성능 수치, 사용자 수 같은 주장은 넣지 않는다.
@@ -103,7 +103,7 @@ Known limitations
 ## 언어
 
 - v1의 UI와 스토어 등록 언어는 한국어 단일이다(계획서 A11, 설계 D10). `_locales`를 쓰지 않는다.
-- 영어 초안은 위에 두었고, 영어 목록을 함께 게시할지는 `release-signoff`에서 정한다.
+- 영어 초안은 위에 두었으나 게시하지 않는다(사용자 결정, 2026-12-02).
 
 ## 이미지
 

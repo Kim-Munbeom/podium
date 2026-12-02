@@ -42,8 +42,8 @@
 
 ## 사용자가 제출 직전에 하는 일 (이 목표의 범위 밖)
 
-1. 저장소를 만들어 공개하고 처리방침을 Pages로 게시한다.
-2. 위 자리표시자를 정한 값으로 바꾼다.
+1. 처리방침 페이지(`https://kim-munbeom.github.io/podium/store/privacy-policy.html`)가 열리는지 다시 확인한다. 저장소와 Pages는 만들어 두었다.
+2. 이름 `Podium`의 스토어 중복과 상표를 확인한다(`docs/review/final-review.md` 결함 4).
 3. `docs/research/webstore-requirements.md`의 요건을 다시 확인한다.
-4. `release/podium-1.0.0.zip`(`npm run package`)을 스토어 대시보드에 올리고 목록과 개인정보 탭을 채운다. 업로드 때 경고가 나오면 기록한다(후속 항목 M).
+4. `release/podium-1.0.0.zip`(`npm run package`)을 스토어 대시보드에 올리고 목록과 개인정보 탭을 채운다. 카테고리는 이때 제출 화면의 목록에서 고른다. 업로드 때 경고가 나오면 기록한다(후속 항목 M).
 5. 실제 Claude Code 덱, 외부 프로그램이 내보낸 PDF, 파일 URL 토글 OFF 안내를 확인한다(`docs/review/ux-signoff.md`의 미확인 항목).
