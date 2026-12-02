@@ -32,11 +32,13 @@
 - 처리방침 `https://kim-munbeom.github.io/podium/store/privacy-policy.html`이 HTTP 200, UTF-8로 응답한다. 한국어와 영어 섹션이 모두 있고, 내부 근거 표, "초안" 문구, 이메일, 로컬 경로는 페이지에 없다.
 - Pages는 `master` 브랜치의 `/docs`에서 게시한다(`docs/_config.yml`). 처리방침 근거는 `docs/store/privacy-policy-evidence.md`로 분리했다.
 
-## 사용자가 직접 보고 승인해야 하는 것 (아직 승인하지 않음)
+## 승인 기록 (2026-12-02)
 
-- 아이콘: `store/icon.svg`, `src/icons/icon-{16,32,48,128}.png`. 실제 Chrome 툴바의 밝은 테마와 어두운 테마에서 확인한다(의도는 `store/icon-notes.md`).
-- 스크린샷 다섯 장: `store/screenshots/01-present.png`부터 `05-onboarding.png`까지.
-- 설명과 처리방침 문구의 어조: `docs/store/listing.md`, `docs/store/permissions.md`, `docs/store/privacy-policy.md`.
+- 승인자: 사용자 본인. 대화에서 "이대로 진행하죠"라고 직접 답했다.
+- 승인 대상: 아이콘(`store/icon.svg`, `src/icons/icon-{16,32,48,128}.png`)의 현재 모양과 색, 스크린샷 다섯 장(`store/screenshots/`), 설명, 권한 사유, 처리방침 문구(`docs/store/listing.md`, `docs/store/permissions.md`, `docs/store/privacy-policy.md`)를 현재 상태 그대로 쓰는 것.
+- 사용자가 구체적으로 의견을 낸 것은 아이콘뿐이다. 아이콘은 두 번 고쳤다(더 단순하게, 파스텔 톤, 너무 투명해 보여 진하게). 스크린샷과 문구에 대해서는 고칠 점을 알리지 않았고, 승인 직전 질문(스크린샷과 문구도 확인했는지)에 "이대로 진행하죠"라고 답했다. 이 해석이 틀렸다면 사용자가 알려 주고 이 기록을 고친다.
+- 최종 아이콘 색: 타일 `#4e93f8`에서 `#9974f8`, 제목 막대 `#f472b6`, 본문 줄 `#bfdbfe`, 카드와 받침 흰색.
+- 승인하지 않은 것: 제출 직전의 요건 재확인, 카테고리 선택, 실제 Claude Code 덱과 외부 PDF 확인(아래 "제출 직전에 하는 일").
 
 ## 사용자가 제출 직전에 하는 일 (이 목표의 범위 밖)
 
