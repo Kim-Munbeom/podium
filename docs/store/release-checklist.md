@@ -19,7 +19,7 @@
 | 제공자 이름 | 김문범 | `docs/store/privacy-policy.md`, `LICENSE` |
 | 시행일 | 2026-12-02(작성 당일) | `docs/store/privacy-policy.md` |
 | 문의 창구 | GitHub Issues (`https://github.com/Kim-Munbeom/podium/issues`) | `docs/store/privacy-policy.md` |
-| 연락처 이메일 | 사용자가 알려 주었으나 공개 문서에는 쓰지 않았다. 스토어 게시자 계정의 연락처 인증에만 필요하다. | 없음 |
+| 연락처 이메일 | 사용자가 알려 주었으나 공개 문서에는 쓰지 않았다. 개발자 대시보드에 입력하며, 대시보드는 이 주소가 항목과 연결되어 공개적으로 표시된다고 안내한다(아래 "대시보드에서 확인된 사실"). | 없음 |
 
 ## 아직 정해야 하는 것
 
@@ -32,6 +32,13 @@
 - 처리방침 `https://kim-munbeom.github.io/podium/store/privacy-policy.html`이 HTTP 200, UTF-8로 응답한다. 한국어와 영어 섹션이 모두 있고, 내부 근거 표, "초안" 문구, 이메일, 로컬 경로는 페이지에 없다.
 - Pages는 `master` 브랜치의 `/docs`에서 게시한다(`docs/_config.yml`). 처리방침 근거는 `docs/store/privacy-policy-evidence.md`로 분리했다.
 
+## 대시보드에서 확인된 사실 (2026-12-03, 사용자가 제공한 화면 캡처 기준)
+
+- 개발자 설정의 "게시자 표시 이름" 기본값이 이메일 주소였고, 대시보드는 이 이름이 공개 스토어 등록정보에 표시될 수 있다고 안내한다. 게시 전에 이메일이 아닌 이름으로 바꾼다(사용자 몫).
+- 연락처 이메일은 "항목과 연결되어 공개적으로 표시"된다고 안내한다. 공개해도 되는 주소를 쓴다(사용자 몫).
+- 주소 입력란은 실제 거주지 주소를 요구하며 등록정보 페이지에 표시될 수 있다고 안내한다. 선언 종류에 따라 공개 범위가 달라지는지는 캡처에 없어 확인하지 못했다.
+- EEA 소비자 보호법에 따른 판매자와 비판매자 선언을 요구한다. 사용자가 직접 선택했고, 선택 내용은 이 문서에 기록하지 않는다. 구글은 개별 사례를 판정하지 않고 게시자가 스스로 판단한다. 비판매자에서 판매자로 바꾸는 경로가 구글 개발자 문서에 있으며 수익화 전에 바꿔야 하는 기한은 문서에 없다(`https://developer.chrome.com/docs/webstore/program-policies/trader-verification-faq`를 요약한 것이며 원문은 직접 읽지 않았다).
+
 ## 승인 기록 (2026-12-02)
 
 - 승인자: 사용자 본인. 대화에서 "이대로 진행하죠"라고 직접 답했다.
@@ -43,7 +50,7 @@
 ## 사용자가 제출 직전에 하는 일 (이 목표의 범위 밖)
 
 1. 처리방침 페이지(`https://kim-munbeom.github.io/podium/store/privacy-policy.html`)가 열리는지 다시 확인한다. 저장소와 Pages는 만들어 두었다.
-2. 이름 `Podium`의 스토어 중복과 상표를 확인한다(`docs/review/final-review.md` 결함 4).
+2. 상표를 확인한다(`docs/review/final-review.md` 결함 4). 스토어 이름 중복은 2026-12-03에 설명어를 붙이는 것으로 정했다(`docs/store/listing.md`의 "이름").
 3. `docs/research/webstore-requirements.md`의 요건을 다시 확인한다.
 4. `release/podium-1.0.0.zip`(`npm run package`)을 스토어 대시보드에 올리고 목록과 개인정보 탭을 채운다. 카테고리는 이때 제출 화면의 목록에서 고른다. 업로드 때 경고가 나오면 기록한다(후속 항목 M).
 5. 실제 Claude Code 덱, 외부 프로그램이 내보낸 PDF, 파일 URL 토글 OFF 안내를 확인한다(`docs/review/ux-signoff.md`의 미확인 항목).

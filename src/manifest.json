@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Podium",
+  "name": "Podium: HTML 슬라이드 발표 · PDF 뷰어",
   "version": "1.0.0",
   "description": "규약에 맞춘 HTML을 슬라이드로 발표하고 PDF로 내보내며, PDF 파일을 슬라이드처럼 한 쪽씩 보여 줍니다.",
   "minimum_chrome_version": "147",

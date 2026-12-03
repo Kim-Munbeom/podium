@@ -26,7 +26,7 @@ test("출력을 설치하면 서비스 워커가 뜨고, activeTab으로 file://
   let session: ExtensionSession | undefined;
   try {
     session = await launchBrowser();
-    assert.equal(session.extension.name, "Podium");
+    assert.equal(session.extension.name, "Podium: HTML 슬라이드 발표 · PDF 뷰어");
     assert.match(session.worker.url(), /\/background\/service-worker\.js$/);
 
     const pagePath = path.join(tempDir, "page.html");
