@@ -28,7 +28,7 @@
 ## 게시 확인 (2026-12-02, 오케스트레이터가 직접 확인)
 
 - 저장소 `https://github.com/Kim-Munbeom/podium`은 공개(PUBLIC)이고 기본 브랜치는 `master`이다. 첫 커밋의 작성자 이메일은 GitHub noreply 주소라서 실제 이메일이 이력에 남지 않는다.
-- 커밋에서 제외한 것: `.npmrc`. 내용을 열람할 수 없어 토큰 포함 여부를 확인하지 못했기 때문이다. 필요하면 사용자가 직접 확인한 뒤 추가한다. 로컬 경로의 사용자 이름은 `docs/plan`, `docs/research`의 일부 줄에 남아 있다.
+- `.npmrc`: 처음에는 내용을 열람할 수 없어 토큰 포함 여부를 확인하지 못해 커밋에서 제외했다. 2026-12-03에 사용자가 편집기 화면을 보여 주었고 내용은 `save-exact=true` 한 줄이어서 토큰이 없음을 확인한 뒤 커밋했다. 로컬 경로의 사용자 이름은 현재 `docs`, `README.md`, `store`, `tests`, `src`에서 검색되지 않는다.
 - 처리방침 `https://kim-munbeom.github.io/podium/store/privacy-policy.html`이 HTTP 200, UTF-8로 응답한다. 한국어와 영어 섹션이 모두 있고, 내부 근거 표, "초안" 문구, 이메일, 로컬 경로는 페이지에 없다.
 - Pages는 `master` 브랜치의 `/docs`에서 게시한다(`docs/_config.yml`). 처리방침 근거는 `docs/store/privacy-policy-evidence.md`로 분리했다.
 
