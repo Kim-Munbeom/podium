@@ -113,7 +113,8 @@ Known limitations
 |---|---|---|
 | 스토어 아이콘 | `src/icons/icon-128.png` (ZIP 안의 `icons/icon-128.png`) | 128×128 PNG, 그림 96×96, 사방 16px 투명 여백(확인됨) |
 | 스크린샷 | `store/screenshots/01-present.png` ~ `05-onboarding.png` (5장) | 1~5장, 1280×800(확인됨). 알파 없는 24비트 PNG로 만든다(형식 요건은 미확인) |
-| 작은 프로모션 타일, 마키 | 만들지 않았다 | 선택 항목(확인됨) |
+| 작은 프로모션 타일 | `store/promo-tile-440x280.png` (`node store/make-promo-tile.mjs`로 `store/icon.svg`에서 만든다) | 440×280, 알파 없는 24비트 PNG 또는 JPEG. 조사 문서는 선택이라 했으나 2026-12-03 대시보드에서 이 칸에만 "선택사항" 표시가 없어 만들어 두었다. |
+| 마키 프로모션 타일 | 만들지 않았다 | 선택 항목(대시보드에 "선택사항" 표시 확인) |
 
 스크린샷은 `node scripts/screenshots.mjs`가 `dist`를 로드한 Chrome for Testing에서 데모 덱(`examples/demo-deck.html`)으로 실제 화면을 캡처해 만든다. 순서와 내용:
 

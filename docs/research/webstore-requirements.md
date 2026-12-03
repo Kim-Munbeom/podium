@@ -9,7 +9,7 @@
 | 스토어 아이콘 | 128×128 PNG, 필수. 정사각형 아이콘의 그림은 96×96이고 사방 16px는 투명 여백이다. ZIP 안에 들어 있어야 한다. | 확인됨 (원문: "The actual icon size should be 96x96 (for square icons); an additional 16 pixels per side should be transparent padding") |
 | 스크린샷 | 최소 1장, 최대 5장, 1280×800 또는 640×400, 모서리는 직각이고 여백 없이 가득 채운다(full bleed). | 확인됨 |
 | 스크린샷 파일 형식과 알파 허용 | 문서에 없음. 안전하게 알파 없는 24비트 PNG로 만든다. | 미확인 |
-| 작은 프로모션 타일 | 440×280, 선택(PNG 또는 JPEG) | 확인됨 ("Only the store icon and at least one screenshot are mandatory.") |
+| 작은 프로모션 타일 | 440×280, 선택(PNG 또는 JPEG) | 확인됨 ("Only the store icon and at least one screenshot are mandatory."). 다만 2026-12-03 실제 대시보드는 이 칸에 "선택사항" 표시를 달지 않았다(마키에는 있음). 필수일 수 있어 타일을 만들어 두었다. |
 | 마키 프로모션 타일 | 1400×560, 선택(PNG 또는 JPEG) | 확인됨 |
 
 ## 목록과 개인정보 탭
